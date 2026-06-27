@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        /* Section spacing */
+        .section {
+            margin-top: 30px;
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .fresh { background: linear-gradient(45deg, #28a745, #7ed957); }
+        .expiring { background: linear-gradient(45deg, #ffc107, #ff9800); }
+        .expired { background: linear-gradient(45deg, #dc3545, #ff6b6b); }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* Chart Card */
+        .chart-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            color: black;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Table Card */
+        .table-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            color: black;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+        }
+
+        table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+
+        .btn-add {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            border: none;
+            color: white;
+        }
+
+        .btn-add:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0px 8px 20px rgba(255,0,0,0.4);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- 🔝 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+    <a class="navbar-brand">
+        <i class="fa fa-clock"></i> Smart Expiry
+    </a>
+
+    <div class="ms-auto">
+        <a href="/choice" class="btn btn-light btn-sm me-2">⬅ Back</a>
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- ➕ Add Button -->
+    <div class="text-center section">
+        <a href="/scan" class="btn btn-add btn-custom">
+            <i class="fa fa-plus"></i> Add Product
+        </a>
+    </div>
+
+    <!-- 📊 Stats -->
+    <div class="row text-center section">
+
+            <!-- 🔔 Notifications -->
+    {% if notifications %}
+    <div class="alert alert-warning mt-4 shadow" style="border-radius:15px;">
+        <h5>🔔 Notifications</h5>
+        <ul class="mb-0">
+            {% for n in notifications %}
+                <li>
+                    <strong>{{ n.name }}</strong> → {{ n.status }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+        <div class="col-md-4">
+            <div class="stat-card fresh">
+                <div class="stat-icon"><i class="fa fa-check-circle"></i></div>
+                <h5>Fresh</h5>
+                <h2>{{ fresh }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card expiring">
+                <div class="stat-icon"><i class="fa fa-exclamation-triangle"></i></div>
+                <h5>Expiring Soon</h5>
+                <h2>{{ expiring }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card expired">
+                <div class="stat-icon"><i class="fa fa-times-circle"></i></div>
+                <h5>Expired</h5>
+                <h2>{{ expired }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 📦 Table -->
+    <div class="table-card section">
+
+        <h5 class="mb-3">📦 Product List</h5>
+
+        <table class="table table-hover text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Barcode</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td>{{ p[1] }}</td>
+                    <td>{{ p[2] }}</td>
+                    <td>{{ p[3] }}</td>
+
+                    {% if p[4] == "Fresh" %}
+                        <td class="text-success fw-bold">✔ Fresh</td>
+                    {% elif p[4] == "Expiring Soon" %}
+                        <td class="text-warning fw-bold">⚠ Expiring</td>
+                    {% else %}
+                        <td class="text-danger fw-bold">❌ Expired</td>
+                    {% endif %}
+
+                    <td>
+                        <a href="/delete/{{ p[0] }}"
+                           onclick="return confirm('Delete this product?')"
+                           class="btn btn-danger btn-sm">
+                           <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- 📈 Chart -->
+    <div class="chart-card section">
+        <h5 class="mb-3">📊 Overview</h5>
+        <canvas id="myChart"></canvas>
+    </div>
+
+    </div>
+
+</div>
+
+<!-- 📊 Chart Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    var fresh = {{ fresh | default(0) }};
+    var expiring = {{ expiring | default(0) }};
+    var expired = {{ expired | default(0) }};
+
+    // 🔔 ADD THIS LINE
+    var notifications = {{ notifications | tojson }};
+
+    // 📊 Chart
+    new Chart(document.getElementById("myChart"), {
+        type: 'doughnut',
+        data: {
+            labels: ['Fresh', 'Expiring', 'Expired'],
+            datasets: [{
+                data: [fresh, expiring, expired],
+                backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+            }]
+        }
+    });
+
+    // 🔔 ADD THIS BLOCK (popup alerts)
+    notifications.forEach(n => {
+        alert("⚠ " + n.name + " is " + n.status);
+    });
+
+});
+</script>
+
+</body>
+</html>

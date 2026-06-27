@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Expiry System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin: 20px 0;
+            color: #ddd;
+        }
+
+        .btn-custom {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            border: none;
+            color: white;
+        }
+
+        .btn-signup {
+            background: linear-gradient(45deg, #28a745, #7ed957);
+            border: none;
+            color: white;
+        }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+        }
+
+        /* Feature Cards FIXED */
+        .feature-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 230px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #eee;
+        }
+
+        .feature-section {
+            margin-top: -80px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+    <a class="navbar-brand" href="#">
+        <i class="fa fa-clock"></i> Smart Expiry
+    </a>
+
+    <div class="ms-auto">
+        <a href="/login" class="btn btn-light btn-sm me-2">Login</a>
+        <a href="/signup" class="btn btn-success btn-sm">Sign Up</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="container hero">
+    <div class="row w-100 align-items-center">
+
+        <!-- Left -->
+        <div class="col-md-6">
+            <h1>Track Your Food Expiry Smartly</h1>
+            <p>
+                Manage grocery expiry, get alerts before food expires,
+                and detect fruit freshness using AI technology.
+            </p>
+
+            <a href="/login" class="btn btn-custom btn-login">
+                <i class="fa fa-sign-in-alt"></i> Login
+            </a>
+
+            <a href="/signup" class="btn btn-custom btn-signup">
+                <i class="fa fa-user-plus"></i> Create Account
+            </a>
+        </div>
+
+        <!-- Right -->
+        <div class="col-md-6 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/3082/3082027.png"
+                 width="350" class="img-fluid">
+        </div>
+
+    </div>
+</div>
+
+<!-- Features -->
+<div class="container feature-section">
+    <div class="row text-center g-4">
+
+        <div class="col-md-4 d-flex">
+            <div class="feature-card w-100">
+                <i class="fa fa-camera"></i>
+                <h4>Fruit Detection</h4>
+                <p>Upload images and detect freshness using AI.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 d-flex">
+            <div class="feature-card w-100">
+                <i class="fa fa-box"></i>
+                <h4>Expiry Tracking</h4>
+                <p>Track grocery items and monitor expiry dates.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 d-flex">
+            <div class="feature-card w-100">
+                <i class="fa fa-bell"></i>
+                <h4>Smart Alerts</h4>
+                <p>Get notified before your products expire.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

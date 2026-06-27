@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit Quality AI</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+       body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+    
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Main Section */
+        .main-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Card */
+        .main-card {
+            border-radius: 25px;
+            padding: 40px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.25);
+            transition: 0.3s;
+        }
+
+        .main-card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        /* Upload Box */
+        .upload-box {
+            border: 2px dashed #ccc;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f9f9f9;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-box:hover {
+            border-color: #007bff;
+            background: #f1faff;
+        }
+
+        /* Button */
+        .btn-custom {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            color: white;
+            border-radius: 30px;
+            padding: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 10px 25px rgba(0,123,255,0.4);
+        }
+
+        /* Result */
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .fresh { background: #d4edda; }
+        .rotten { background: #f8d7da; }
+        .unknown { background: #fff3cd; }
+
+        img {
+            border-radius: 15px;
+            margin-top: 15px;
+            max-width: 100%;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Back Button */
+        .btn-back {
+            margin-top: 20px;
+            border-radius: 30px;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔝 Navbar -->
+<nav class="navbar navbar-dark px-4">
+    <span class="navbar-brand">
+        <i class="fa fa-leaf"></i> Smart Expiry
+    </span>
+
+    <div class="ms-auto">
+        <a href="/choice" class="btn btn-light btn-sm me-2">⬅ Back</a>
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</nav>
+
+<!-- 🔽 Main Section -->
+<div class="container main-section">
+    <div class="row w-100 justify-content-center">
+
+        <div class="col-md-6">
+            <div class="main-card text-center">
+
+                <h2>Fruit & Vegetable Quality AI</h2>
+                <p class="subtitle">Upload image and detect freshness instantly</p>
+
+                <!-- Upload Form -->
+                <form method="POST" enctype="multipart/form-data">
+
+                    <label class="upload-box w-100">
+                        <i class="fa fa-cloud-upload-alt fa-2x mb-2"></i><br>
+                        Click or Drag Image Here
+                        <input type="file" name="file" class="form-control mt-2" required onchange="previewImage(event)">
+                    </label>
+
+                    <button class="btn btn-custom w-100 mt-3">
+                        <i class="fa fa-search"></i> Analyze Image
+                    </button>
+
+                </form>
+
+                <!-- Image Preview -->
+                <img id="preview" style="display:none;">
+
+                <!-- RESULT -->
+                {% if result %}
+
+                    <img src="{{ url_for('static', filename='uploads/' + filename) }}">
+
+                    <div class="result-box
+                        {% if 'fresh' in result|lower %} fresh
+                        {% elif 'rotten' in result|lower %} rotten
+                        {% else %} unknown {% endif %}">
+
+                        <h4><i class="fa fa-leaf"></i> {{ result }}</h4>
+                        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Back -->
+                <a href="/choice" class="btn btn-secondary btn-back w-100">
+                    ⬅ Back to Dashboard
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 🔥 Image Preview Script -->
+<script>
+function previewImage(event) {
+    const preview = document.getElementById('preview');
+    preview.src = URL.createObjectURL(event.target.files[0]);
+    preview.style.display = 'block';
+}
+</script>
+
+</body>
+</html>

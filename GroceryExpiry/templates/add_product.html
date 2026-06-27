@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        /* Main Section */
+        .main-container {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ✅ FIXED MODERN CARD */
+        .card-box {
+            width: 460px;
+            padding: 35px;
+            border-radius: 20px;
+
+            background: white;
+            color: #333;
+
+            box-shadow: 0px 15px 40px rgba(0,0,0,0.25);
+            border-top: 5px solid #00c6ff;
+
+            animation: fadeIn 0.7s ease;
+        }
+
+        .card-box:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(40px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Title */
+        .title h3 {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .title p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        /* Form */
+        .form-label {
+            color: #444;
+            font-weight: 500;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        /* Button */
+        .btn-add {
+            border-radius: 25px;
+            padding: 12px;
+            font-size: 16px;
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            border: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            transform: scale(1.05);
+        }
+
+        /* Icon */
+        .icon-top {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        /* Back button */
+        .btn-back {
+            border-radius: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+    <a class="navbar-brand" href="#">
+        <i class="fa fa-clock"></i> Smart Expiry
+    </a>
+
+    <div class="ms-auto">
+        <a href="/dashboard" class="btn btn-light btn-sm me-2">Dashboard</a>
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</nav>
+
+<!-- Main Section -->
+<div class="main-container">
+
+    <div class="card-box text-center">
+
+        <div class="icon-top">
+            <i class="fa fa-box"></i>
+        </div>
+
+        <div class="title">
+            <h3>Add New Product</h3>
+            <p>Enter product details to track expiry easily</p>
+        </div>
+
+        <form method="post" action="/add">
+
+            <div class="mb-3 text-start">
+                <label class="form-label">Product Name</label>
+                <input class="form-control" type="text" name="name" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label class="form-label">Barcode (optional)</label>
+                <input class="form-control" type="text" name="barcode">
+            </div>
+
+            <div class="mb-3 text-start">
+                <label class="form-label">Expiry Date</label>
+                <input class="form-control" type="date" name="expiry" required>
+            </div>
+
+            <button class="btn btn-add w-100">
+                <i class="fa fa-plus"></i> Add Product
+            </button>
+
+        </form>
+
+        <br>
+
+        <!-- Back Button -->
+        <a href="/dashboard" class="btn btn-outline-secondary btn-back btn-sm">
+            <i class="fa fa-arrow-left"></i> Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

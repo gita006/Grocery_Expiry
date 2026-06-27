@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Option</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        /* Main Section */
+        .main-container {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Card */
+        .card-box {
+            width: 420px;
+            padding: 35px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            box-shadow: 0px 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.7s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(40px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Title */
+        h2 {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .welcome {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .btn-option {
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 17px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-option:hover {
+            transform: scale(1.05);
+        }
+
+        .fruit {
+            background: linear-gradient(45deg, #28a745, #7ed957);
+            color: white;
+        }
+
+        .package {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            color: white;
+        }
+
+        .logout {
+            background: linear-gradient(45deg, #dc3545, #ff6b6b);
+            color: white;
+        }
+
+        /* Icons */
+        .icon-top {
+            font-size: 50px;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+    <a class="navbar-brand" href="#">
+        <i class="fa fa-clock"></i> Smart Expiry
+    </a>
+
+    <div class="ms-auto">
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</nav>
+
+<!-- Main Section -->
+<div class="main-container">
+
+    <div class="card-box">
+
+        <div class="icon-top">
+            <i class="fa fa-user-circle"></i>
+        </div>
+
+        <h2>Welcome 👋</h2>
+        <div class="welcome">{{ email }}</div>
+
+        <p class="text-muted">Choose what you want to do</p>
+
+        <!-- OPTIONS -->
+        <a href="/fruit" class="btn btn-option fruit">
+            <i class="fa fa-leaf"></i> Fruit Freshness Detection
+        </a>
+
+        <a href="/dashboard" class="btn btn-option package">
+            <i class="fa fa-box"></i> Grocery Expiry Dashboard
+        </a>
+
+        <a href="/logout" class="btn btn-option logout">
+            <i class="fa fa-sign-out-alt"></i> Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
