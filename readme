@@ -1,0 +1,143 @@
+# 🛒 Smart Grocery Expiry Detection System
+
+## 📌 Project Overview
+
+The **Smart Grocery Expiry Detection System** is an AI-powered web application that helps users manage grocery items efficiently by tracking their expiry dates and identifying the freshness of fruits and vegetables using a deep learning model.
+
+The application provides secure user authentication, product management, expiry notifications, and an image-based freshness prediction system. It aims to reduce food waste and help users consume groceries before they expire.
+
+
+## ✨ Features
+
+* 🔐 User Registration and Login
+* 👤 Secure User Session Management
+* 📦 Add and Manage Grocery Products
+* 📅 Store Product Expiry Dates
+* 🚨 Automatic Expiry Notifications
+* 📊 Dashboard with Fresh, Expiring, and Expired Product Counts
+* 🗑️ Delete Products
+* 🍎 AI-based Fruit & Vegetable Freshness Detection
+* 📷 Upload Images for Prediction
+* 📈 Displays Prediction Confidence
+* 💾 SQLite Database Integration
+
+---
+## Data set link :
+https://www.kaggle.com/code/zlatan599/fruits-and-vegetables-quality/input?select=Unified_Dataset
+
+## 🧠 Machine Learning Model
+
+The freshness detection model is built using **MobileNetV2** with transfer learning.
+
+### Model Details
+
+* Base Model: MobileNetV2
+* Input Size: 128 × 128
+* Framework: TensorFlow / Keras
+* Image Processing: Pillow (PIL)
+* Label Encoding: Joblib
+* Prediction Output:
+
+  * Fresh Fruit/Vegetable
+  * Rotten Fruit/Vegetable
+  * Confidence Score
+
+---
+
+## 🛠️ Technologies Used
+
+### Backend
+
+* Python
+* Flask
+* SQLite
+
+### Machine Learning
+
+* TensorFlow
+* Keras
+* MobileNetV2
+* NumPy
+* Pillow
+* Joblib
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+* Jinja2 Templates
+
+## 🚀 Workflow
+
+1. User creates an account.
+2. User logs into the application.
+3. User selects one of the available options.
+4. Add grocery products with barcode and expiry date.
+5. Products are stored in the SQLite database.
+6. Dashboard categorizes products as:
+
+   * Fresh
+   * Expiring Soon
+   * Expired
+7. Notifications are generated automatically for products nearing expiry or already expired.
+8. Users can upload a fruit or vegetable image.
+9. The trained MobileNetV2 model predicts whether it is fresh or rotten.
+10. The prediction confidence is displayed to the user.
+
+---
+
+## 🖥️ Application Screens
+
+* Home Page
+* Login
+* Signup
+* Choice Page
+* Dashboard
+* Add Product
+* Fruit Freshness Detection
+* Notifications
+
+## ▶️ Installation
+
+### Clone the Repository
+
+### Navigate to the Project
+
+```bash
+cd Smart-Grocery-Expiry-System
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the Application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000/
+```
+
+
+## 🎯 Future Enhancements
+
+* Barcode Scanner Integration
+* QR Code Support
+* Email Notifications
+* SMS Alerts
+* Mobile Application
+* Cloud Database
+* OCR-Based Expiry Date Detection
+* Voice Assistant Integration
+* Shopping List Recommendations
+
+---
+
